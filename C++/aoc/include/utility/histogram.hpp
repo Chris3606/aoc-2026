@@ -3,14 +3,17 @@
 #include <ranges>
 #include <unordered_map>
 
-template <typename T>
-std::unordered_map<T, int> GetHistogram(std::ranges::input_range auto&& values)
+namespace aoc
 {
-    std::unordered_map<int, int> counts;
+    template <std::ranges::input_range R>
+    auto GetHistogram(R&& values)
+    {
+        std::unordered_map<std::ranges::range_value_t<R>, int> counts;
 
-    // Values default-initialized to 0 on operator[]
-    for (const auto& i : values)
-        counts[i]++;
+        // Values default-initialized to 0 on operator[]
+        for (const auto& i : std::forward<R>(values))
+            counts[i]++;
 
-    return counts;
-}
+        return counts;
+    }
+}  // namespace aoc
