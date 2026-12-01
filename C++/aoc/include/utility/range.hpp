@@ -36,7 +36,7 @@ namespace aoc
             /// @brief Checks if the range is empty
             ///
             /// @return true if start > end, false otherwise
-            constexpr bool empty() const noexcept
+            [[nodiscard]] constexpr bool empty() const noexcept
             {
                 return min > max;
             }
@@ -47,7 +47,7 @@ namespace aoc
             ///
             /// @note Avoid using with max == std::numeric_limits<T>::max() as the view increments max+1 for the
             /// sentinel value
-            auto as_view() const
+            [[nodiscard]] auto as_view() const
             {
                 if (empty())
                     return std::views::iota(min, max);  // empty iota_view
@@ -55,13 +55,13 @@ namespace aoc
             }
 
             /// @brief Returns an iterator to the beginning of the range
-            auto begin() const
+            [[nodiscard]] auto begin() const
             {
                 return as_view().begin();
             }
 
             /// @brief Returns an iterator to the end of the range
-            auto end() const
+            [[nodiscard]] auto end() const
             {
                 return as_view().end();
             }

@@ -1,5 +1,6 @@
 #pragma once
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 #include "utility/grid/grid_view.hpp"
@@ -11,57 +12,56 @@ namespace aoc
     class VectorGridView : public IGridView<T>
     {
         public:
-            VectorGridView(size_t width, size_t height) noexcept
-                : m_data(width * height), m_width(width), m_height(height) {};
+            VectorGridView(size_t width, size_t height) : m_data(width * height), m_width(width), m_height(height) {};
 
-            VectorGridView(std::vector<T>& data, size_t width)
-                : m_data(data), m_width(width), m_height(data.size() / width)
+            VectorGridView(std::vector<T>&& data, size_t width)
+                : m_data(std::move(data)), m_width(width), m_height(m_data.size() / width)
             {
-                if (data.size() % width != 0)
+                if (m_data.size() % width != 0)
                     throw std::invalid_argument("Data size is not a multiple of width (aka contains incomplete rows).");
             };
 
-            virtual size_t size() const override
+            [[nodiscard]] size_t size() const override
             {
                 return m_data.size();
             };
 
-            virtual size_t width() const override
+            [[nodiscard]] size_t width() const override
             {
                 return m_width;
             };
 
-            virtual size_t height() const override
+            [[nodiscard]] size_t height() const override
             {
                 return m_height;
             };
 
-            virtual T& operator[](size_t index) override
+            T& operator[](size_t index) override
             {
                 return m_data[index];
             };
 
-            virtual const T& operator[](size_t index) const override
+            const T& operator[](size_t index) const override
             {
                 return m_data[index];
             };
 
-            virtual T& operator[](int x, int y) override
+            T& operator[](int x, int y) override
             {
                 return m_data[Point::to_index(x, y, m_width)];
             };
 
-            virtual const T& operator[](int x, int y) const override
+            const T& operator[](int x, int y) const override
             {
                 return m_data[Point::to_index(x, y, m_width)];
             };
 
-            virtual T& operator[](const Point& point) override
+            T& operator[](const Point& point) override
             {
                 return m_data[point.to_index(m_width)];
             };
 
-            virtual const T& operator[](const Point& point) const override
+            const T& operator[](const Point& point) const override
             {
                 return m_data[point.to_index(m_width)];
             };

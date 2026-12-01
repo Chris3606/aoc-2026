@@ -8,8 +8,13 @@ namespace aoc
     class DayBase
     {
         public:
-            DayBase(int day);
+            explicit DayBase(int day);
             virtual ~DayBase() = default;
+
+            DayBase(const DayBase&) = delete;
+            DayBase(DayBase&&) = delete;
+            DayBase& operator=(const DayBase&) = delete;
+            DayBase& operator=(DayBase&&) = delete;
 
             virtual void Solve(bool sample);
 
@@ -30,14 +35,15 @@ namespace aoc
             using Solution1Type = TSolution1;
             using Solution2Type = TSolution2;
 
-            void ParseAndProcess(std::istream& input_file) override final
+        protected:
+            void ParseAndProcess(std::istream& input_file) final
             {
-                auto input = ParseInput(input_file);
+                const auto input = ParseInput(input_file);
 
-                auto p1 = Part1(input);
+                const auto p1 = Part1(input);
                 std::cout << "Part 1: " << p1 << std::endl;
 
-                auto p2 = Part2(input);
+                const auto p2 = Part2(input);
                 std::cout << "Part 2: " << p2 << std::endl;
             }
 

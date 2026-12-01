@@ -36,10 +36,10 @@ namespace aoc
         std::stringstream sstream;
         sstream << std::setw(2) << std::setfill('0') << m_day;
 
-        auto day_file_name = "day" + sstream.str() + (sample ? "_sample" : "") + ".txt";
+        const auto day_file_name = "day" + sstream.str() + (sample ? "_sample" : "") + ".txt";
 
         // Go from file name to path based on where the "inputs/" folder is
-        auto input_path = _get_input_path(day_file_name);
+        const auto input_path = _get_input_path(day_file_name);
 
         // Open file
         std::ifstream input_file(input_path);

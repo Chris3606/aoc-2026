@@ -14,7 +14,7 @@ namespace aoc
         while (std::getline(input_file, line))
         {
             std::istringstream line_stream(line);
-            T obj;
+            T obj{};
             line_stream >> obj;
             result.push_back(obj);
         }
@@ -28,7 +28,7 @@ namespace aoc
         std::string token;
         while (std::getline(input_file, token, delimiter))
         {
-            T obj;
+            T obj{};
             std::istringstream token_stream(token);
             token_stream >> obj;
             result.push_back(obj);

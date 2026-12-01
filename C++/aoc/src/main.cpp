@@ -20,21 +20,27 @@
 // #include "days/day11.hpp"
 // #include "days/day12.hpp"
 
-const auto days = std::to_array<std::unique_ptr<aoc::DayBase>>({
-    std::make_unique<aoc::Day00>(),
-    // std::make_unique<aoc::Day01>(),
-    // std::make_unique<aoc::Day02>(),
-    // std::make_unique<aoc::Day03>(),
-    // std::make_unique<aoc::Day04>(),
-    // std::make_unique<aoc::Day05>(),
-    // std::make_unique<aoc::Day06>(),
-    // std::make_unique<aoc::Day07>(),
-    // std::make_unique<aoc::Day08>(),
-    // std::make_unique<aoc::Day09>(),
-    // std::make_unique<aoc::Day10>(),
-    // std::make_unique<aoc::Day11>(),
-    // std::make_unique<aoc::Day12>(),
-});
+namespace
+{
+    auto CreateDays()
+    {
+        return std::to_array<std::unique_ptr<aoc::DayBase>>({
+            std::make_unique<aoc::Day00>(),
+            // std::make_unique<aoc::Day01>(),
+            // std::make_unique<aoc::Day02>(),
+            // std::make_unique<aoc::Day03>(),
+            // std::make_unique<aoc::Day04>(),
+            // std::make_unique<aoc::Day05>(),
+            // std::make_unique<aoc::Day06>(),
+            // std::make_unique<aoc::Day07>(),
+            // std::make_unique<aoc::Day08>(),
+            // std::make_unique<aoc::Day09>(),
+            // std::make_unique<aoc::Day10>(),
+            // std::make_unique<aoc::Day11>(),
+            // std::make_unique<aoc::Day12>(),
+        });
+    }
+}  // namespace
 
 int main(int argc, const char* argv[])
 {
@@ -57,13 +63,15 @@ int main(int argc, const char* argv[])
 
     const bool sample = argc == 3;
 
-    if (day_num < 0 || (std::size_t)day_num >= days.size())
-    {
-        std::cerr << "Usage error: Day given was not in accepted range." << std::endl;
-        return -3;
-    }
     try
     {
+        const auto days = CreateDays();
+        if (day_num < 0 || static_cast<std::size_t>(day_num) >= days.size())
+        {
+            std::cerr << "Usage error: Day given was not in accepted range." << std::endl;
+            return -3;
+        }
+
         days[day_num]->Solve(sample);
     }
     catch (const std::exception& e)

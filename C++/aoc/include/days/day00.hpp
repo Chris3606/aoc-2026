@@ -12,8 +12,8 @@ namespace aoc
             Day00();
 
         protected:
-            virtual InputType ParseInput(std::istream& input_file) override final;
-            virtual Solution1Type Part1(const InputType& input) override final;
-            virtual Solution2Type Part2(const InputType& input) override final;
+            InputType ParseInput(std::istream& input_file) final;
+            Solution1Type Part1(const InputType& input) final;
+            Solution2Type Part2(const InputType& input) final;
     };
 }  // namespace aoc

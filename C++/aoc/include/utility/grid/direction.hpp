@@ -1,8 +1,9 @@
 #pragma once
+#include <cstdint>
 
 namespace aoc
 {
-    enum class Direction
+    enum class Direction : std::uint8_t
     {
         Up,
         UpRight,
