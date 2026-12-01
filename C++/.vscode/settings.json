@@ -1,0 +1,12 @@
+{
+    "editor.formatOnSave": true,
+    "cmake.useCMakePresets": "always",
+    "cmake.automaticReconfigure": false,
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.deleteBuildDirOnCleanConfigure": true,
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    }
+}

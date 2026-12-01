@@ -1,0 +1,27 @@
+
+set(SRC_FILES
+    src/day.cpp
+    src/main.cpp
+    src/days/day00.cpp
+    src/utility/math_helpers.cpp
+    src/utility/grid/grid_view.cpp
+    src/utility/grid/point.cpp
+    src/utility/grid/direction.cpp
+)
+set(HEADER_FILES
+    include/day.hpp
+    include/days/day00.hpp
+    include/utility/math_helpers.hpp
+    include/utility/parsing.hpp
+    include/utility/range.hpp
+    include/utility/print_helpers.hpp
+    include/utility/grid/grid_view.hpp
+    include/utility/grid/vector_grid_view.hpp
+    include/utility/grid/point.hpp
+    include/utility/grid/direction.hpp
+)
+
+add_executable(aoc ${SRC_FILES} ${HEADER_FILES})
+target_include_directories(aoc PRIVATE include/)
+
+target_compile_options(aoc PRIVATE -Wall -Wextra -Wpedantic -Werror)

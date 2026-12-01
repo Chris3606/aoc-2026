@@ -1,0 +1,42 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Day (Sample)",
+            "type": "lldb",
+            "request": "launch",
+            // Builds the active CMake preset before launching
+            "program": "${command:cmake.launchTargetPath}",
+            "args": ["${input:day}", "-s"],
+            "cwd": "${workspaceFolder}",
+            // Docker doesn't allow the debugger to disable ASLR by default
+            "initCommands": ["settings set target.disable-aslr false"],
+            "env": {
+                // LeakSanitizer doesn't work under a debugger; the rest of ASan does
+                "ASAN_OPTIONS": "detect_leaks=0"
+            }
+        },
+        {
+            "name": "Debug Day",
+            "type": "lldb",
+            "request": "launch",
+            // Builds the active CMake preset before launching
+            "program": "${command:cmake.launchTargetPath}",
+            "args": ["${input:day}"],
+            "cwd": "${workspaceFolder}",
+            // Docker doesn't allow the debugger to disable ASLR by default
+            "initCommands": ["settings set target.disable-aslr false"],
+            "env": {
+                // LeakSanitizer doesn't work under a debugger; the rest of ASan does
+                "ASAN_OPTIONS": "detect_leaks=0"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day to run"
+        }
+    ]
+}

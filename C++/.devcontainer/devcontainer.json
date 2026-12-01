@@ -1,0 +1,17 @@
+{
+    "name": "aoc-2026 C++",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    // Non-root user included in the Ubuntu image; its UID is updated to match the host user's
+    "remoteUser": "ubuntu",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "llvm-vs-code-extensions.vscode-clangd",
+                "ms-vscode.cmake-tools",
+                "vadimcn.vscode-lldb"
+            ]
+        }
+    }
+}

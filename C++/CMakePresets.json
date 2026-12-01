@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "common-clang",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "common-debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "common-release",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "common-no-analyzers",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_CLANG_TIDY": ""
+      }
+    },
+    {
+      "name": "common-analyzers",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_CLANG_TIDY": "clang-tidy"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Clang | Debug",
+      "inherits": [
+        "common-clang",
+        "common-debug",
+        "common-no-analyzers"
+      ]
+    },
+    {
+      "name": "debug-analyzers",
+      "displayName": "Clang | Debug | Analyzers",
+      "inherits": [
+        "common-clang",
+        "common-debug",
+        "common-analyzers"
+      ]
+    },
+    {
+      "name": "release",
+      "displayName": "Clang | Release",
+      "inherits": [
+        "common-clang",
+        "common-release",
+        "common-no-analyzers"
+      ]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Clang | Debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "debug-analyzers",
+      "displayName": "Clang | Debug | Analyzers",
+      "configurePreset": "debug-analyzers"
+    },
+    {
+      "name": "release",
+      "displayName": "Clang | Release",
+      "configurePreset": "release"
+    }
+  ]
+}

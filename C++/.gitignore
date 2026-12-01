@@ -1,0 +1,12 @@
+**/build/
+
+**/inputs/*.txt
+!**/inputs/*_sample.txt
+**/.mypy_cache
+
+**/.vs/*
+!/.vs/
+!/.vs/launch.vs.json
+
+# clangd index
+**/.cache/
