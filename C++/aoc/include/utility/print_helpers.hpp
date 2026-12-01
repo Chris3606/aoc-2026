@@ -4,6 +4,14 @@
 
 namespace aoc
 {
+    template <typename T, typename U>
+    std::ostream& operator<<(std::ostream& os, const std::pair<T, U> value)
+    {
+        os << "(" << value.first << ", " << value.second << ")";
+
+        return os;
+    }
+
     /// @brief Overloads the stream insertion operator for std::vector.
     ///
     /// @details Outputs the vector in the format "[element1, element2, ...]".  Elements are separated by commas and

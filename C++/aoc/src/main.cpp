@@ -7,7 +7,7 @@
 
 #include "day.hpp"
 #include "days/day00.hpp"
-// #include "days/day01.hpp"
+#include "days/day01.hpp"
 // #include "days/day02.hpp"
 // #include "days/day03.hpp"
 // #include "days/day04.hpp"
@@ -26,7 +26,7 @@ namespace
     {
         return std::to_array<std::unique_ptr<aoc::DayBase>>({
             std::make_unique<aoc::Day00>(),
-            // std::make_unique<aoc::Day01>(),
+            std::make_unique<aoc::Day01>(),
             // std::make_unique<aoc::Day02>(),
             // std::make_unique<aoc::Day03>(),
             // std::make_unique<aoc::Day04>(),
