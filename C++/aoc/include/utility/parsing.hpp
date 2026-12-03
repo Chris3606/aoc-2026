@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "utility/grid/vector_grid_view.hpp"
+
 namespace aoc
 {
     template <typename T>
@@ -34,5 +36,7 @@ namespace aoc
         }
         return result;
     }
+
+    VectorGridView<char> ParseCharGrid(std::istream& input_file);
 
 }  // namespace aoc

@@ -4,7 +4,10 @@ set(SRC_FILES
     src/main.cpp
     src/days/day00.cpp
     src/days/day01.cpp
+    src/days/day02.cpp
+    src/days/day03.cpp
     src/utility/math_helpers.cpp
+    src/utility/parsing.cpp
     src/utility/grid/grid_view.cpp
     src/utility/grid/point.cpp
     src/utility/grid/direction.cpp
@@ -13,6 +16,8 @@ set(HEADER_FILES
     include/day.hpp
     include/days/day00.hpp
     include/days/day01.hpp
+    include/days/day02.hpp
+    include/days/day03.hpp
     include/utility/histogram.hpp
     include/utility/math_helpers.hpp
     include/utility/parsing.hpp
